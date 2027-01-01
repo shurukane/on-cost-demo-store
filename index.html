@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>On Cost — Fresh Local Groceries</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+
+  <!-- ==========================================
+       1. STICKY NAVIGATION BAR
+       ========================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Logo -->
+        <a href="#top" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-brand-700 text-white flex items-center justify-center shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-lg font-extrabold tracking-tight text-slate-900 leading-none">
+              On <span class="text-brand-700">Cost</span>
+            </span>
+            <span class="hidden sm:block text-[11px] font-medium text-brand-700 leading-tight">Fresh local groceries</span>
+          </div>
+        </a>
+
+        <!-- Desktop Live Search Bar -->
+        <div class="hidden md:flex flex-1 max-w-md mx-4 relative">
+          <input
+            type="text"
+            id="desktopSearch"
+            placeholder="Search fruits, dairy, rice, snacks..."
+            class="w-full pl-10 pr-4 py-2 text-sm bg-slate-100 border border-transparent rounded-full focus:bg-white focus:border-brand-700 focus:ring-2 focus:ring-brand-100 outline-none transition"
+            oninput="handleSearch(this.value)"
+          />
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+          </svg>
+        </div>
+
+        <!-- Cart Button -->
+        <button
+          onclick="toggleCart(true)"
+          class="flex items-center gap-2 bg-brand-700 hover:bg-brand-800 active:scale-95 text-white font-semibold px-4 py-2.5 rounded-full shadow-sm transition cursor-pointer"
+          aria-label="Open shopping cart"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="text-sm">Cart</span>
+          <span id="cartCount" class="inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 text-xs font-extrabold bg-white text-brand-800 rounded-full">0</span>
+        </button>
+      </div>
+
+      <!-- Mobile Live Search Bar -->
+      <div class="md:hidden pb-3">
+        <div class="relative">
+          <input
+            type="text"
+            id="mobileSearch"
+            placeholder="Search fruits, dairy, rice, snacks..."
+            class="w-full pl-10 pr-4 py-2 text-sm bg-slate-100 border border-transparent rounded-full focus:bg-white focus:border-brand-700 focus:ring-2 focus:ring-brand-100 outline-none transition"
+            oninput="handleSearch(this.value)"
+          />
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==========================================
+         2. WELCOMING HERO SECTION
+         ========================================== -->
+    <section class="bg-gradient-to-br from-brand-50 via-white to-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-center">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-100 text-brand-800 text-xs font-bold uppercase tracking-wider mb-4">
+          Your Neighborhood Grocery Store
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 max-w-3xl mx-auto leading-tight">
+          Fresh groceries at <span class="text-brand-700">honest, everyday prices.</span>
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
+          From farm-fresh vegetables to daily pantry staples, browse our catalog and order in seconds with easy address and payment checkout.
+        </p>
+
+        <div class="mt-7 flex justify-center">
+          <a href="#catalog" class="inline-flex items-center gap-2 bg-brand-700 hover:bg-brand-800 active:scale-95 text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition">
+            Shop Now
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Store Highlights -->
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-sm font-semibold text-slate-700">
+          <div class="flex items-center gap-2 bg-white border border-slate-200 px-4 py-2.5 rounded-xl shadow-xs">
+            <span>⚡</span>
+            <span>Quick local delivery</span>
+          </div>
+          <div class="flex items-center gap-2 bg-white border border-slate-200 px-4 py-2.5 rounded-xl shadow-xs">
+            <span>🥬</span>
+            <span>Fresh daily stock</span>
+          </div>
+          <div class="flex items-center gap-2 bg-white border border-slate-200 px-4 py-2.5 rounded-xl shadow-xs">
+            <span>💰</span>
+            <span>Honest local prices</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         3. FILTERABLE GROCERY CATALOG
+         ========================================== -->
+    <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Browse Groceries</h2>
+          <p id="resultCount" class="text-sm text-slate-500 mt-1">Showing 14 items</p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+        <!-- Populated immediately on load by JavaScript -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 mt-4">
+        <span class="text-4xl block mb-2">🔍</span>
+        <h3 class="text-lg font-bold text-slate-800">No items found</h3>
+        <p class="text-sm text-slate-500 mt-1">Try searching for something else or switch back to "All".</p>
+        <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold rounded-xl transition cursor-pointer">
+          Reset Filters
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       6. FOOTER
+       ========================================== -->
+  <footer class="bg-slate-900 text-slate-300 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-lg font-extrabold text-white mb-2">🛒 On Cost</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Your trusted local grocery shop for fresh produce, dairy, and everyday essentials.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-2">Store Hours</h4>
+          <p class="text-sm text-slate-400">Monday – Sunday</p>
+          <p class="text-sm text-white font-semibold mt-0.5">7:00 AM – 10:00 PM</p>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-2">Contact & Location</h4>
+          <p class="text-sm text-slate-400">[Shop No. 12, Main Market Road, Area]</p>
+          <p class="text-sm text-slate-400 mt-0.5">Phone: [+91 90000 00000]</p>
+        </div>
+      </div>
+      <div class="border-t border-slate-800 mt-10 pt-6 text-center text-xs text-slate-500">
+        Demo Website for On Cost Grocery Store
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       4. SLIDE-OUT SHOPPING CART DRAWER
+       ========================================== -->
+  <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden"></div>
+
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col" aria-label="Shopping Cart">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 bg-brand-50">
+      <div>
+        <h2 class="text-lg font-extrabold text-slate-900">Your Cart</h2>
+        <p id="cartSubtitle" class="text-xs font-medium text-brand-700">0 items selected</p>
+      </div>
+      <button onclick="toggleCart(false)" class="p-2 rounded-xl hover:bg-brand-100 text-slate-600 transition cursor-pointer" aria-label="Close cart">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Cart Item List -->
+    <div id="cartItems" class="flex-1 overflow-y-auto px-5 py-4 space-y-3"></div>
+
+    <!-- Cart Footer -->
+    <div class="border-t border-slate-200 p-5 bg-slate-50 space-y-4">
+      <!-- Home Delivery / Store Pickup Toggle -->
+      <div class="grid grid-cols-2 gap-2">
+        <button id="deliveryBtn" onclick="setMode('Home Delivery')" class="py-2.5 px-3 rounded-xl text-sm font-semibold border transition cursor-pointer bg-brand-700 text-white border-brand-700 shadow-sm">
+          🛵 Home Delivery
+        </button>
+        <button id="pickupBtn" onclick="setMode('Store Pickup')" class="py-2.5 px-3 rounded-xl text-sm font-semibold border transition cursor-pointer bg-white text-slate-700 border-slate-200 hover:border-brand-700">
+          🏪 Store Pickup
+        </button>
+      </div>
+
+      <!-- Bill Details -->
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-slate-600">
+          <span>Subtotal</span>
+          <span id="cartSubtotal" class="font-semibold text-slate-900">₹0</span>
+        </div>
+        <div class="flex justify-between text-slate-600">
+          <span id="deliveryFeeLabel">Delivery fee (Free over ₹299)</span>
+          <span id="deliveryFee" class="font-semibold text-brand-700">FREE</span>
+        </div>
+        <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-dashed border-slate-300">
+          <span>Total to Pay</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+      </div>
+
+      <button id="checkoutBtn" onclick="openCheckout()" class="w-full py-3.5 rounded-xl bg-brand-700 hover:bg-brand-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-sm shadow-md transition active:scale-95 cursor-pointer">
+        Proceed to Checkout →
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==========================================
+       5. APP-STYLE 3-STEP CHECKOUT MODAL
+       ========================================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden border border-slate-200">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200">
+        <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900">Address & Contact</h3>
+        <button onclick="closeCheckout()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 transition cursor-pointer" aria-label="Close checkout">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Step Indicator -->
+      <div class="grid grid-cols-3 gap-2 bg-slate-50 border-b border-slate-200 px-4 py-2.5 text-xs font-bold">
+        <div id="pill1" class="text-center py-1.5 rounded-lg bg-brand-100 text-brand-800">1. Address</div>
+        <div id="pill2" class="text-center py-1.5 rounded-lg text-slate-500">2. Payment</div>
+        <div id="pill3" class="text-center py-1.5 rounded-lg text-slate-500">3. Confirmed</div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto flex-1">
+        <!-- Step 1: Address & Contact -->
+        <div id="step1" class="space-y-4">
+          <div id="addrError" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-semibold px-3.5 py-2.5 rounded-xl">
+            Please fill in all required fields marked with *.
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="custName" class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+              <input id="custName" type="text" placeholder="e.g. Rahul Sharma" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-brand-700 outline-none" />
+            </div>
+            <div>
+              <label for="custPhone" class="block text-xs font-bold text-slate-700 mb-1">Phone Number *</label>
+              <input id="custPhone" type="tel" placeholder="e.g. 9876543210" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-brand-700 outline-none" />
+            </div>
+          </div>
+
+          <!-- Address Fields (Home Delivery) -->
+          <div id="deliveryAddressFields" class="space-y-3">
+            <div>
+              <label for="addrHouse" class="block text-xs font-bold text-slate-700 mb-1">House / Flat No. *</label>
+              <input id="addrHouse" type="text" placeholder="e.g. Flat 204, Green Apartments" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-brand-700 outline-none" />
+            </div>
+            <div>
+              <label for="addrStreet" class="block text-xs font-bold text-slate-700 mb-1">Street / Area *</label>
+              <input id="addrStreet" type="text" placeholder="e.g. Main Market Road, Madhapur" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-brand-700 outline-none" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="addrLandmark" class="block text-xs font-bold text-slate-700 mb-1">Landmark (Optional)</label>
+                <input id="addrLandmark" type="text" placeholder="e.g. Near bus stop" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-brand-700 outline-none" />
+              </div>
+              <div>
+                <label for="addrTag" class="block text-xs font-bold text-slate-700 mb-1">Save Address As</label>
+                <select id="addrTag" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-brand-700 outline-none">
+                  <option value="Home">Home</option>
+                  <option value="Work">Work</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Store Pickup Notice -->
+          <div id="pickupNotice" class="hidden bg-brand-50 border border-brand-200 rounded-xl p-4 text-sm text-brand-900">
+            <p class="font-bold flex items-center gap-2">🏪 Store Pickup Selected</p>
+            <p class="text-xs text-brand-800 mt-1">
+              Your groceries will be packed and ready in ~15 minutes at <strong>On Cost Grocery Store</strong> ([Shop No. 12, Main Market Road, Area]). No delivery fee!
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2: Payment Options -->
+        <div id="step2" class="hidden space-y-3">
+          <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 mb-2">
+            <span class="text-sm text-slate-600 font-medium">Total amount to pay</span>
+            <span id="payAmount" class="text-lg font-extrabold text-brand-700">₹0</span>
+          </div>
+
+          <!-- UPI -->
+          <label class="pay-card flex items-start gap-3 p-4 rounded-xl border-2 border-brand-700 bg-brand-50 cursor-pointer transition" data-method="UPI">
+            <input type="radio" name="paymentMethod" value="UPI" checked class="mt-1 accent-brand-700 w-4 h-4" />
+            <div class="flex-1">
+              <p class="text-sm font-bold text-slate-900">UPI (PhonePe / GPay / Paytm)</p>
+              <p class="text-xs text-slate-500">Fast & zero extra fee</p>
+              <div id="upiFieldBox" class="mt-3">
+                <input id="upiId" type="text" placeholder="Enter demo UPI ID (e.g. name@upi)" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:border-brand-700 outline-none" />
+              </div>
+            </div>
+          </label>
+
+          <!-- Card -->
+          <label class="pay-card flex items-start gap-3 p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-brand-200 cursor-pointer transition" data-method="Credit / Debit Card">
+            <input type="radio" name="paymentMethod" value="Credit / Debit Card" class="mt-1 accent-brand-700 w-4 h-4" />
+            <div>
+              <p class="text-sm font-bold text-slate-900">Credit / Debit Card</p>
+              <p class="text-xs text-slate-500">Visa, Mastercard, RuPay</p>
+            </div>
+          </label>
+
+          <!-- COD -->
+          <label class="pay-card flex items-start gap-3 p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-brand-200 cursor-pointer transition" data-method="Cash on Delivery (COD)">
+            <input type="radio" name="paymentMethod" value="Cash on Delivery (COD)" class="mt-1 accent-brand-700 w-4 h-4" />
+            <div>
+              <p class="text-sm font-bold text-slate-900">Cash on Delivery (COD)</p>
+              <p class="text-xs text-slate-500">Pay cash or UPI when groceries arrive</p>
+            </div>
+          </label>
+        </div>
+
+        <!-- Step 3: Order Confirmed -->
+        <div id="step3" class="hidden space-y-4">
+          <div class="text-center">
+            <div class="w-14 h-14 mx-auto rounded-full bg-brand-100 text-brand-700 flex items-center justify-center text-3xl mb-2">✓</div>
+            <h4 class="text-xl font-extrabold text-slate-900">Order Confirmed!</h4>
+            <p id="confirmOrderId" class="text-sm font-bold text-brand-700 mt-0.5">#OC-4821</p>
+          </div>
+
+          <div id="confirmDetails" class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm space-y-1.5 text-slate-700"></div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Itemized Bill Summary</p>
+            <ul id="confirmItems" class="space-y-1.5 text-sm border-b border-slate-200 pb-2.5 mb-2.5"></ul>
+            <div class="flex justify-between text-base font-extrabold text-slate-900">
+              <span>Total</span>
+              <span id="confirmTotal">₹0</span>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-center text-slate-500">Demo mode: No real payment or order has been placed.</p>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="flex items-center gap-3 px-5 py-4 border-t border-slate-200 bg-white">
+        <button id="backBtn" onclick="goStep(1)" class="hidden px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold transition cursor-pointer">
+          ← Back
+        </button>
+        <button id="nextBtn" onclick="handleNext()" class="flex-1 py-3 px-5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold shadow-sm transition active:scale-95 cursor-pointer">
+          Continue to Payment →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    Added to cart
+  </div>
+
+  <!-- ==========================================
+       APPLICATION LOGIC
+       ========================================== -->
+  <script>
+    const PRODUCTS = [
+      { id: 1, name: "Fresh Tomatoes", category: "Fruits & Veg", unit: "1 kg", price: 40, emoji: "🍅" },
+      { id: 2, name: "Red Onions", category: "Fruits & Veg", unit: "1 kg", price: 35, emoji: "🧅" },
+      { id: 3, name: "Robusta Bananas", category: "Fruits & Veg", unit: "1 dozen", price: 50, emoji: "🍌" },
+      { id: 4, name: "Shimla Apples", category: "Fruits & Veg", unit: "500 g", price: 110, emoji: "🍎" },
+      { id: 5, name: "Full Cream Milk", category: "Dairy", unit: "1 L", price: 66, emoji: "🥛" },
+      { id: 6, name: "Farm Fresh Eggs", category: "Dairy", unit: "12 pcs", price: 84, emoji: "🥚" },
+      { id: 7, name: "Fresh Paneer", category: "Dairy", unit: "200 g", price: 90, emoji: "🧀" },
+      { id: 8, name: "Basmati Rice", category: "Staples", unit: "1 kg", price: 120, emoji: "🍚" },
+      { id: 9, name: "Whole Wheat Atta", category: "Staples", unit: "5 kg", price: 245, emoji: "🌾" },
+      { id: 10, name: "Cooking Oil", category: "Staples", unit: "1 L", price: 145, emoji: "🫗" },
+      { id: 11, name: "Salted Potato Chips", category: "Snacks", unit: "90 g pack", price: 20, emoji: "🥔" },
+      { id: 12, name: "Digestive Biscuits", category: "Snacks", unit: "250 g pack", price: 45, emoji: "🍪" },
+      { id: 13, name: "Orange Juice", category: "Beverages", unit: "1 L", price: 115, emoji: "🧃" },
+      { id: 14, name: "Assam Leaf Tea", category: "Beverages", unit: "250 g", price: 130, emoji: "🍵" }
+    ];
+
+    const CATEGORIES = ["All", "Fruits & Veg", "Dairy", "Staples", "Snacks", "Beverages"];
+
+    let activeCategory = "All";
+    let searchQuery = "";
+    let cart = {};
+    let fulfillmentMode = "Home Delivery";
+    let currentStep = 1;
+    let selectedPayment = "UPI";
+    let toastTimer = null;
+
+    function renderCategoryTabs() {
+      const container = document.getElementById("categoryTabs");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === activeCategory;
+        return `<button onclick="setCategory('${cat}')" class="shrink-0 px-4 py-2 rounded-full text-sm font-semibold border transition cursor-pointer ${
+          active
+            ? "bg-brand-700 text-white border-brand-700 shadow-sm"
+            : "bg-white text-slate-600 border-slate-200 hover:border-brand-700 hover:text-brand-700"
+        }">${cat}</button>`;
+      }).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      const d = document.getElementById("desktopSearch");
+      const m = document.getElementById("mobileSearch");
+      if (d && d.value !== val) d.value = val;
+      if (m && m.value !== val) m.value = val;
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = "All";
+      handleSearch("");
+      renderCategoryTabs();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const empty = document.getElementById("emptyState");
+      const countEl = document.getElementById("resultCount");
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchQuery = !searchQuery || p.name.toLowerCase().includes(searchQuery) || p.category.toLowerCase().includes(searchQuery);
+        return matchCat && matchQuery;
+      });
+
+      countEl.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "item" : "items"}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = filtered.map(p => {
+        const qty = cart[p.id] || 0;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition p-3.5 sm:p-4 flex flex-col">
+            <div class="bg-brand-50 rounded-xl h-28 sm:h-32 flex items-center justify-center mb-3 text-5xl sm:text-6xl select-none">
+              ${p.emoji}
+            </div>
+            <p class="text-[11px] font-bold uppercase tracking-wide text-brand-700">${p.category}</p>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-0.5 flex-1">${p.name}</h3>
+            <p class="text-xs text-slate-500 mt-0.5">${p.unit}</p>
+            <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-base sm:text-lg font-extrabold text-slate-900">₹${p.price}</span>
+              ${qty === 0 ? `
+                <button onclick="addToCart(${p.id})" class="px-3.5 py-2 rounded-xl bg-brand-100 hover:bg-brand-700 text-brand-800 hover:text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+                  + Add
+                </button>
+              ` : `
+                <div class="inline-flex items-center bg-brand-50 border border-brand-200 rounded-xl overflow-hidden">
+                  <button onclick="changeQty(${p.id}, -1)" class="px-2.5 py-1.5 font-bold text-brand-800 hover:bg-brand-100 cursor-pointer">−</button>
+                  <span class="px-2 text-xs sm:text-sm font-bold text-brand-900">${qty}</span>
+                  <button onclick="changeQty(${p.id}, 1)" class="px-2.5 py-1.5 font-bold text-brand-800 hover:bg-brand-100 cursor-pointer">+</button>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      const p = PRODUCTS.find(x => x.id === id);
+      showToast(`Added ${p.name} to cart`);
+      renderProducts();
+      updateCart();
+    }
+
+    function changeQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      renderProducts();
+      updateCart();
+    }
+
+    function getTotals() {
+      let count = 0;
+      let subtotal = 0;
+      Object.keys(cart).forEach(id => {
+        const p = PRODUCTS.find(x => x.id === Number(id));
+        if (p) {
+          count += cart[id];
+          subtotal += p.price * cart[id];
+        }
+      });
+      const fee = subtotal === 0 || fulfillmentMode === "Store Pickup" || subtotal > 299 ? 0 : 25;
+      return { count, subtotal, fee, total: subtotal + fee };
+    }
+
+    function updateCart() {
+      const t = getTotals();
+      document.getElementById("cartCount").textContent = t.count;
+      document.getElementById("cartSubtitle").textContent = `${t.count} ${t.count === 1 ? "item" : "items"} selected`;
+      document.getElementById("cartSubtotal").textContent = `₹${t.subtotal}`;
+      document.getElementById("deliveryFee").textContent = t.fee === 0 ? "FREE" : `₹${t.fee}`;
+      document.getElementById("deliveryFeeLabel").textContent = fulfillmentMode === "Store Pickup" ? "Store pickup" : "Delivery fee (Free over ₹299)";
+      document.getElementById("cartTotal").textContent = `₹${t.total}`;
+      document.getElementById("checkoutBtn").disabled = t.count === 0;
+
+      const list = document.getElementById("cartItems");
+      if (t.count === 0) {
+        list.innerHTML = `
+          <div class="text-center py-12 text-slate-500">
+            <span class="text-5xl block mb-2">🧺</span>
+            <p class="font-bold text-slate-700">Your cart is empty</p>
+            <p class="text-xs mt-1">Add fresh groceries to start your order.</p>
+          </div>`;
+      } else {
+        list.innerHTML = Object.keys(cart).map(id => {
+          const p = PRODUCTS.find(x => x.id === Number(id));
+          const qty = cart[id];
+          return `
+            <div class="flex items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl p-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-lg bg-brand-50 flex items-center justify-center text-2xl shrink-0">${p.emoji}</div>
+                <div class="min-w-0">
+                  <p class="text-sm font-bold text-slate-900 truncate">${p.name}</p>
+                  <p class="text-xs text-slate-500">₹${p.price} × ${qty} = <strong class="text-slate-800">₹${p.price * qty}</strong></p>
+                </div>
+              </div>
+              <div class="inline-flex items-center bg-slate-50 border border-slate-200 rounded-lg overflow-hidden shrink-0">
+                <button onclick="changeQty(${p.id}, -1)" class="px-2 py-1 text-sm font-bold text-slate-700 hover:bg-slate-200 cursor-pointer">−</button>
+                <span class="px-2 text-xs font-bold">${qty}</span>
+                <button onclick="changeQty(${p.id}, 1)" class="px-2 py-1 text-sm font-bold text-slate-700 hover:bg-slate-200 cursor-pointer">+</button>
+              </div>
+            </div>`;
+        }).join("");
+      }
+    }
+
+    function setMode(mode) {
+      fulfillmentMode = mode;
+      const dBtn = document.getElementById("deliveryBtn");
+      const pBtn = document.getElementById("pickupBtn");
+      if (mode === "Home Delivery") {
+        dBtn.className = "py-2.5 px-3 rounded-xl text-sm font-semibold border transition cursor-pointer bg-brand-700 text-white border-brand-700 shadow-sm";
+        pBtn.className = "py-2.5 px-3 rounded-xl text-sm font-semibold border transition cursor-pointer bg-white text-slate-700 border-slate-200 hover:border-brand-700";
+      } else {
+        pBtn.className = "py-2.5 px-3 rounded-xl text-sm font-semibold border transition cursor-pointer bg-brand-700 text-white border-brand-700 shadow-sm";
+        dBtn.className = "py-2.5 px-3 rounded-xl text-sm font-semibold border transition cursor-pointer bg-white text-slate-700 border-slate-200 hover:border-brand-700";
+      }
+      updateCart();
+    }
+
+    function toggleCart(open) {
+      const overlay = document.getElementById("cartOverlay");
+      const drawer = document.getElementById("cartDrawer");
+      if (open) {
+        overlay.classList.remove("hidden");
+        requestAnimationFrame(() => drawer.classList.remove("translate-x-full"));
+      } else {
+        drawer.classList.add("translate-x-full");
+        setTimeout(() => overlay.classList.add("hidden"), 250);
+      }
+    }
+
+    function openCheckout() {
+      if (getTotals().count === 0) return;
+      toggleCart(false);
+      goStep(1);
+      const modal = document.getElementById("checkoutModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeCheckout() {
+      const modal = document.getElementById("checkoutModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function goStep(step) {
+      currentStep = step;
+      document.getElementById("step1").classList.toggle("hidden", step !== 1);
+      document.getElementById("step2").classList.toggle("hidden", step !== 2);
+      document.getElementById("step3").classList.toggle("hidden", step !== 3);
+
+      document.getElementById("pill1").className = "text-center py-1.5 rounded-lg " + (step === 1 ? "bg-brand-100 text-brand-800" : step > 1 ? "text-brand-700" : "text-slate-500");
+      document.getElementById("pill2").className = "text-center py-1.5 rounded-lg " + (step === 2 ? "bg-brand-100 text-brand-800" : step > 2 ? "text-brand-700" : "text-slate-500");
+      document.getElementById("pill3").className = "text-center py-1.5 rounded-lg " + (step === 3 ? "bg-brand-100 text-brand-800" : "text-slate-500");
+
+      const t = getTotals();
+      const backBtn = document.getElementById("backBtn");
+      const nextBtn = document.getElementById("nextBtn");
+
+      if (step === 1) {
+        document.getElementById("modalTitle").textContent = "Address & Contact";
+        document.getElementById("deliveryAddressFields").classList.toggle("hidden", fulfillmentMode === "Store Pickup");
+        document.getElementById("pickupNotice").classList.toggle("hidden", fulfillmentMode === "Home Delivery");
+        document.getElementById("addrError").classList.add("hidden");
+        backBtn.classList.add("hidden");
+        nextBtn.textContent = "Continue to Payment →";
+      } else if (step === 2) {
+        document.getElementById("modalTitle").textContent = "Payment Options";
+        document.getElementById("payAmount").textContent = `₹${t.total}`;
+        backBtn.classList.remove("hidden");
+        nextBtn.textContent = `Place Order (₹${t.total})`;
+      } else {
+        document.getElementById("modalTitle").textContent = "Order Confirmed";
+        backBtn.classList.add("hidden");
+        nextBtn.textContent = "Done & Keep Shopping";
+      }
+    }
+
+    function handleNext() {
+      if (currentStep === 1) {
+        const name = document.getElementById("custName").value.trim();
+        const phone = document.getElementById("custPhone").value.trim();
+        const house = document.getElementById("addrHouse").value.trim();
+        const street = document.getElementById("addrStreet").value.trim();
+        if (!name || !phone || (fulfillmentMode === "Home Delivery" && (!house || !street))) {
+          document.getElementById("addrError").classList.remove("hidden");
+          return;
+        }
+        document.getElementById("addrError").classList.add("hidden");
+        goStep(2);
+      } else if (currentStep === 2) {
+        const name = document.getElementById("custName").value.trim();
+        const phone = document.getElementById("custPhone").value.trim();
+        const house = document.getElementById("addrHouse").value.trim();
+        const street = document.getElementById("addrStreet").value.trim();
+        const landmark = document.getElementById("addrLandmark").value.trim();
+        const tag = document.getElementById("addrTag").value;
+        const orderId = `#OC-${Math.floor(1000 + Math.random() * 9000)}`;
+        const t = getTotals();
+
+        const addressLine = fulfillmentMode === "Home Delivery"
+          ? `${tag}: ${house}, ${street}${landmark ? " (Near " + landmark + ")" : ""}`
+          : "Store Pickup at On Cost Grocery Store";
+
+        document.getElementById("confirmOrderId").textContent = `Order ID: ${orderId}`;
+        document.getElementById("confirmDetails").innerHTML = `
+          <p><strong>Customer:</strong> ${name} (${phone})</p>
+          <p><strong>Mode:</strong> ${fulfillmentMode}</p>
+          <p><strong>Address:</strong> ${addressLine}</p>
+          <p><strong>Payment:</strong> ${selectedPayment}</p>
+          <p><strong>Est. Time:</strong> ${fulfillmentMode === "Home Delivery" ? "20–35 mins" : "Ready in ~15 mins"}</p>
+        `;
+
+        document.getElementById("confirmItems").innerHTML =
+          Object.keys(cart).map(id => {
+            const p = PRODUCTS.find(x => x.id === Number(id));
+            return `<li class="flex justify-between"><span>${p.name} × ${cart[id]}</span><strong>₹${p.price * cart[id]}</strong></li>`;
+          }).join("") +
+          `<li class="flex justify-between text-slate-600"><span>Delivery Fee</span><strong>${t.fee === 0 ? "FREE" : "₹" + t.fee}</strong></li>`;
+
+        document.getElementById("confirmTotal").textContent = `₹${t.total}`;
+        goStep(3);
+      } else {
+        cart = {};
+        renderProducts();
+        updateCart();
+        closeCheckout();
+        showToast("Thank you for shopping at On Cost!");
+      }
+    }
+
+    function bindPaymentCards() {
+      const cards = document.querySelectorAll(".pay-card");
+      cards.forEach(card => {
+        card.addEventListener("click", () => {
+          cards.forEach(c => {
+            c.classList.remove("border-brand-700", "bg-brand-50");
+            c.classList.add("border-slate-200", "bg-white");
+          });
+          card.classList.remove("border-slate-200", "bg-white");
+          card.classList.add("border-brand-700", "bg-brand-50");
+          const radio = card.querySelector("input[type='radio']");
+          radio.checked = true;
+          selectedPayment = card.dataset.method;
+          document.getElementById("upiFieldBox").classList.toggle("hidden", selectedPayment !== "UPI");
+        });
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2000);
+    }
+
+    // Initialize immediately
+    renderCategoryTabs();
+    renderProducts();
+    updateCart();
+    bindPaymentCards();
+  </script>
+</body>
+</html>
